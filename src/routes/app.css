@@ -1,0 +1,16 @@
+* {
+	box-sizing: border-box;
+}
+
+html, body {
+	background-color: oklch(0.3206 0.0666 281.65);
+}
+
+body {
+	padding: 0.5rem;
+}
+
+:root {
+	font: normal 16px "Liberation Sans", Arial, sans-serif;
+	color: oklch(1 0 0);
+}

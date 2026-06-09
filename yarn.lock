@@ -243,6 +243,492 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@pixi/accessibility@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/accessibility@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+    "@pixi/events": 7.2.4
+  checksum: 10c0/7781d1721b5342b9c413dafeafd58f002fbe0781e41744490c765067fb64f3c7f6eeb501cc8a27b75008e2468d4a1829f6a81946c6fc20ab625fc8c14e35bd05
+  languageName: node
+  linkType: hard
+
+"@pixi/app@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/app@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+  checksum: 10c0/2b2314d222fb7093d67a5f2634f4aed5bbee4579efe20ec59149a8ca2e3d68dd7253d767615efde7c862c489f74a9f092f7719fe41dbe3996eea9cf0fee98c1a
+  languageName: node
+  linkType: hard
+
+"@pixi/assets@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/assets@npm:7.2.4"
+  dependencies:
+    "@types/css-font-loading-module": "npm:^0.0.7"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/utils": 7.2.4
+  checksum: 10c0/ebe0f2571b59222ca1b9ce01a1ba860c619ffec18c9cf758060df62523e264220f0e2d25a0f16f2bf9380220c962db3d2ac273734fe0f3f910ca2b29e39864bb
+  languageName: node
+  linkType: hard
+
+"@pixi/canvas-display@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/canvas-display@npm:7.2.4"
+  peerDependencies:
+    "@pixi/display": 7.2.4
+  checksum: 10c0/9535568c34c0a55d8fe56042d8bc1e6cce64b7c32d9b2ca41062da0357b0b35f390a5f9a19a0e97457613881292f8b4cb37b6cb85efad3bd175891ea3dad5929
+  languageName: node
+  linkType: hard
+
+"@pixi/canvas-extract@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/canvas-extract@npm:7.2.4"
+  peerDependencies:
+    "@pixi/canvas-renderer": 7.2.4
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+    "@pixi/extract": 7.2.4
+  checksum: 10c0/cde9d13ec9c1cfc9570c5cf63cc8a34141aa8dd5335df9252201f4f07bc4601f077c048e9f7f11b680b7a86bf90e5a663620a1f5c61a28740089f0068d2a7a74
+  languageName: node
+  linkType: hard
+
+"@pixi/canvas-graphics@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/canvas-graphics@npm:7.2.4"
+  peerDependencies:
+    "@pixi/canvas-display": 7.2.4
+    "@pixi/canvas-renderer": 7.2.4
+    "@pixi/core": 7.2.4
+    "@pixi/graphics": 7.2.4
+  checksum: 10c0/a2c423c059d322997589ec196976d7a3bfc81b6d8cc66487787e4a2f19e3256765ef708f2e052a4e8a3004a6152137e40af6ccbd42f2df98bb2bcf70b264ac26
+  languageName: node
+  linkType: hard
+
+"@pixi/canvas-mesh@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/canvas-mesh@npm:7.2.4"
+  peerDependencies:
+    "@pixi/canvas-display": 7.2.4
+    "@pixi/canvas-renderer": 7.2.4
+    "@pixi/core": 7.2.4
+    "@pixi/mesh": 7.2.4
+    "@pixi/mesh-extras": 7.2.4
+  checksum: 10c0/6eb1fc6b3c01104b83e0bf3247773451dbafd3a3d1da6696cb351457d254536f16c2a3c89602553e1dcc8d77d6d876ee08862f0f6f07039240dfaa231fc10617
+  languageName: node
+  linkType: hard
+
+"@pixi/canvas-particle-container@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/canvas-particle-container@npm:7.2.4"
+  peerDependencies:
+    "@pixi/particle-container": 7.2.4
+  checksum: 10c0/2ea61614a9f427b13b5739b6c49727d9d3406dd625684647096d104e92020ea0734117240c932bee74de56503122d659b4ef68cbeb8382d46644608b8dc38c5f
+  languageName: node
+  linkType: hard
+
+"@pixi/canvas-prepare@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/canvas-prepare@npm:7.2.4"
+  peerDependencies:
+    "@pixi/canvas-renderer": 7.2.4
+    "@pixi/core": 7.2.4
+    "@pixi/prepare": 7.2.4
+  checksum: 10c0/d71f065d61d889ad5059e673158aa89369eafecd4cfcb79345357880b313db25dfee83b6883ffae8003bc279534bd839178235e04b92894905f0b9398ee81d85
+  languageName: node
+  linkType: hard
+
+"@pixi/canvas-renderer@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/canvas-renderer@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+  checksum: 10c0/785e59fd174600eff6d17c21d5977f2c727a2a008c3b6e2f07342853bb88d5e9f18a48b3262fb6645a975ab3c3a698946ca9eb216b27e34daff4e78b0a68e0b7
+  languageName: node
+  linkType: hard
+
+"@pixi/canvas-sprite-tiling@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/canvas-sprite-tiling@npm:7.2.4"
+  peerDependencies:
+    "@pixi/canvas-renderer": 7.2.4
+    "@pixi/canvas-sprite": 7.2.4
+    "@pixi/core": 7.2.4
+    "@pixi/sprite-tiling": 7.2.4
+  checksum: 10c0/e2f499461d943a65ecd8b90f7f306888c9a5b4ecb854ba3c204f6bcd001ede308a16cf03748d22dc01f3c7ac3791663ee2ece47a807ffbc17a82c5b55669429e
+  languageName: node
+  linkType: hard
+
+"@pixi/canvas-sprite@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/canvas-sprite@npm:7.2.4"
+  peerDependencies:
+    "@pixi/canvas-display": 7.2.4
+    "@pixi/canvas-renderer": 7.2.4
+    "@pixi/core": 7.2.4
+    "@pixi/sprite": 7.2.4
+  checksum: 10c0/b6503a276cc5b272133a0a2719cbd9a31068abbdbbba0ed85fd1710731a7734334359d3eaa33b3cd8ed7758562a18b85885ddc9aeca6dbdfc3cba77ec42a6db1
+  languageName: node
+  linkType: hard
+
+"@pixi/canvas-text@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/canvas-text@npm:7.2.4"
+  peerDependencies:
+    "@pixi/canvas-sprite": 7.2.4
+    "@pixi/sprite": 7.2.4
+    "@pixi/text": 7.2.4
+  checksum: 10c0/2ea0af8a9560a0d2fe84af055ce40e788edfa08e650b388572cd2974d7331b76f1fe839689e9cec414e4444d45a816b4733a606c15f66232be6da71d66b9ce34
+  languageName: node
+  linkType: hard
+
+"@pixi/color@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/color@npm:7.2.4"
+  dependencies:
+    colord: "npm:^2.9.3"
+  checksum: 10c0/5bdff0d9a33aa51edad8d1f1e5966b320fcac1074cb6b0f97e8178d747740b2f89c0c8d5e4c6b5a86f73534c9a7813f54106d25b5084d50e0092f6d5d0c9f653
+  languageName: node
+  linkType: hard
+
+"@pixi/compressed-textures@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/compressed-textures@npm:7.2.4"
+  peerDependencies:
+    "@pixi/assets": 7.2.4
+    "@pixi/core": 7.2.4
+  checksum: 10c0/1969217986a65f6e8a4273a0d8294c5487b3ddf7e20971833fe5c41bd11e06b1b6413f8a785b6f1620b594e4fb9256219a8c4b096ac2010685848397decec0ed
+  languageName: node
+  linkType: hard
+
+"@pixi/constants@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/constants@npm:7.2.4"
+  checksum: 10c0/75875b309684680fc5d1a4d37ef5748e489f7a12ff7d1d06112be2f0228be59f22d037dff5a27523b16ab04756b69c0ea85a4ef5ceb565f1457adb7bc63bf221
+  languageName: node
+  linkType: hard
+
+"@pixi/core@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/core@npm:7.2.4"
+  dependencies:
+    "@pixi/color": "npm:7.2.4"
+    "@pixi/constants": "npm:7.2.4"
+    "@pixi/extensions": "npm:7.2.4"
+    "@pixi/math": "npm:7.2.4"
+    "@pixi/runner": "npm:7.2.4"
+    "@pixi/settings": "npm:7.2.4"
+    "@pixi/ticker": "npm:7.2.4"
+    "@pixi/utils": "npm:7.2.4"
+    "@types/offscreencanvas": "npm:^2019.6.4"
+  checksum: 10c0/a3b3ab96c4385ad56e84057ed3319fbd695d42c6904351f37cb495a5ab3d8f28115942e05b33a677082a732eb5cd0f25232bc6c1d9d6cde2171aad0d558bc2f8
+  languageName: node
+  linkType: hard
+
+"@pixi/display@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/display@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+  checksum: 10c0/1b1aa6f6d389c4a6ffcb3ffe9522f32f213ffb71ad1cb4d1a64ca3be22993edfc63e3722d5f28e8a18b08e430ec3f1be904563018d2eed9862ba8074b97e80fa
+  languageName: node
+  linkType: hard
+
+"@pixi/events@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/events@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+  checksum: 10c0/b8976544ca84e467e98bc0c10d894151ae4ea03f38ec9e9120c83aba790203e02f72ae64f0c1279ae6ee020fed52bf1b416652e2b7872cc35f7804b52829bcff
+  languageName: node
+  linkType: hard
+
+"@pixi/extensions@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/extensions@npm:7.2.4"
+  checksum: 10c0/b0ff9a89ebe71128708afde7d018f64ca195414e38521b8ec6de0a3deada820ff51e30cf0826de17e4a8796eb9217d3f9bb099f7f153bb31f5b105f4c73b417e
+  languageName: node
+  linkType: hard
+
+"@pixi/extract@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/extract@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+  checksum: 10c0/2c29c2d3694f581f73bb0cf28846fe1856cc34f73a2b6c824a9f55fa8e63bcd403ec42b89b6af568a6675615ab0f40022fa515f54611067b629d572718fabe26
+  languageName: node
+  linkType: hard
+
+"@pixi/filter-alpha@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/filter-alpha@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+  checksum: 10c0/85a106c96a1dab651871d3fc6bbcd68c43d0ef43fbc6fb72008ae8a1a31da3dd94be8d94b3d1ae0a05182f95df672cedfa375c89803f9c9cab4ce8c1af147636
+  languageName: node
+  linkType: hard
+
+"@pixi/filter-blur@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/filter-blur@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+  checksum: 10c0/bfb69bee270a4e0547b9d28a8b3104a0a09a3dbfc0ca9e335536ccdf64719fc7f903d75c16ff5a9e17827d02b7f6315e991e4695fb19ab49f0a8e34fbf52f27f
+  languageName: node
+  linkType: hard
+
+"@pixi/filter-color-matrix@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/filter-color-matrix@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+  checksum: 10c0/21e220f016f799a2adf3fb46f8fa70063544ccdeb78e2c9e9acce6a90c5ba49adb3242c5a4f6eca436587c8166f34329993d8098c297b89e7fd441c4b0e62dc2
+  languageName: node
+  linkType: hard
+
+"@pixi/filter-displacement@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/filter-displacement@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+  checksum: 10c0/0b3fb9841fa9904fc5f472ea92759a6102f60ddec63bb162b1df2e4a1587c3b702aea533d8543190d3c5804bd4a82aec6d2def7e4665612e50fbfd0e89714077
+  languageName: node
+  linkType: hard
+
+"@pixi/filter-fxaa@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/filter-fxaa@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+  checksum: 10c0/9a46b84764453882c1f5431d75d3ff04d9e9d186694f46230c6240bad9eddca23daad8bdf6accc5afc325d2fdbe62d36b181f77221b5685507bea9f6ab0b49e8
+  languageName: node
+  linkType: hard
+
+"@pixi/filter-noise@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/filter-noise@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+  checksum: 10c0/c88f89d956803cedc3d5430eab03d57e1f5b7a5f75d3a7d405e32a04bf6808a07faa9f0c7461f56495b2428a592d78d166d4ea5fc5f6bf4909769999cab9cf00
+  languageName: node
+  linkType: hard
+
+"@pixi/graphics@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/graphics@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+    "@pixi/sprite": 7.2.4
+  checksum: 10c0/68ce973160ec5db6b1f69a6dd3226819120dd8ccdf4d612b145ab0ac95f05a99737144bf510db2e56fed571d4415cabae9bbb2d86a6fc26fb770d9781174bb65
+  languageName: node
+  linkType: hard
+
+"@pixi/math@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/math@npm:7.2.4"
+  checksum: 10c0/434b18fbc74625f7f2a7bc1a7bed71eb02485f5be8d459d521250cbd09d192d45f81b3798a2ad92769eef87f034bda442f199c5c1ab4822ecd58f8ce71e68d6e
+  languageName: node
+  linkType: hard
+
+"@pixi/mesh-extras@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/mesh-extras@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/mesh": 7.2.4
+  checksum: 10c0/0e7a2cbf53062fac5b52683cd16c47498ae480d5460a0f8f5fb5e9b0416c4630cc4692da2fc8e0e648385c4933d388a2ebae750703051c3d6329eadf7552ff1f
+  languageName: node
+  linkType: hard
+
+"@pixi/mesh@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/mesh@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+  checksum: 10c0/23d5d37a8e85ae72fe19e059256045ade15b595523a20f7b79a01469dc157956dd83cf8c8e6417b1198f02dc4d4c6f81dc361d927604c723ac03094f448a0569
+  languageName: node
+  linkType: hard
+
+"@pixi/mixin-cache-as-bitmap@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/mixin-cache-as-bitmap@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+    "@pixi/sprite": 7.2.4
+  checksum: 10c0/55b7ca672ccbc6cbb5c57fe307f9672d550200c55b653e228b6b8a15701d2a13d9a3e0c8b98c8a704826a41f0ae4fbc3a6441e43512c61985fda1ad1f3d8ccdf
+  languageName: node
+  linkType: hard
+
+"@pixi/mixin-get-child-by-name@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/mixin-get-child-by-name@npm:7.2.4"
+  peerDependencies:
+    "@pixi/display": 7.2.4
+  checksum: 10c0/18deb4aaf19634941e5bd5cf2d4e15160ccccd1124db9ac5528e60aa3f699f8a5810caf0380b5f67c7d32b8eb44b78bdbffdafc480c315e28f725037dcb90ac7
+  languageName: node
+  linkType: hard
+
+"@pixi/mixin-get-global-position@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/mixin-get-global-position@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+  checksum: 10c0/63c7d4ba21b61d35a1c9c311a8ea1d58d0652c799ac2f67737c42be6d6ef7a63f6b139acdbfc410f7dd0769e98528ad886c8d78c47a8a06a58ba621a032f9392
+  languageName: node
+  linkType: hard
+
+"@pixi/particle-container@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/particle-container@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+    "@pixi/sprite": 7.2.4
+  checksum: 10c0/cf13ff7ac86d83e27c39c8f96890dd40c1e9f17d1134b86124122b8cd83249c7c4a92f5f66ea16e85cfe5273aadad6e5f621997d10bb0d9e9b9eda3243222671
+  languageName: node
+  linkType: hard
+
+"@pixi/prepare@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/prepare@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+    "@pixi/graphics": 7.2.4
+    "@pixi/text": 7.2.4
+  checksum: 10c0/03533575e50ade831eee07db5aa8cb3f52b9476cd662f86de9ddb20c76278a15b3adb0eb238e5fd208e5d124b52a08dfac490511cfaed8a58e84268fb1048c49
+  languageName: node
+  linkType: hard
+
+"@pixi/runner@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/runner@npm:7.2.4"
+  checksum: 10c0/b386d3f7a441aa98bfe0637e07ac271951591c8122d687ee9320733bc6ca4d2d8b85f056572f94d54184541105c53eb14d7c80e5a20bfaaaa4640362c5de4b2e
+  languageName: node
+  linkType: hard
+
+"@pixi/settings@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/settings@npm:7.2.4"
+  dependencies:
+    "@pixi/constants": "npm:7.2.4"
+    "@types/css-font-loading-module": "npm:^0.0.7"
+    ismobilejs: "npm:^1.1.0"
+  checksum: 10c0/fb8fbde375a1f641676a70d17087946067f0d7c68b7b0a95a012faceb7e69eb56837818f5d09b79f8355398111c681b38ad2bd2dbc19a973a88de92d5fd3073f
+  languageName: node
+  linkType: hard
+
+"@pixi/sprite-animated@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/sprite-animated@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/sprite": 7.2.4
+  checksum: 10c0/1ba1e63d9b03d024ff0a2e4901595e148bc501030bf9e605dfb2f347a942f98455b782d4ad2143fdfd598172c67866db3b121c091c5aee3932f8e06ffdecad88
+  languageName: node
+  linkType: hard
+
+"@pixi/sprite-tiling@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/sprite-tiling@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+    "@pixi/sprite": 7.2.4
+  checksum: 10c0/06a154fe3bec19a2eaace9ee1192f90081a794cd60ff764c7a0c9c7b5b1df76c4c517677dea1b431dbad48b07ce8a28ab15193681f5a2ef239dd16803db28c15
+  languageName: node
+  linkType: hard
+
+"@pixi/sprite@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/sprite@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+  checksum: 10c0/a5bea93d3ace440ce8efa11f161eaf5ceae2a00fc016ce5445cdfa86181712d9adc21584a1cabfe7413fccd50b845c6dc409b5bcb7d2eec6cd12399b81595e26
+  languageName: node
+  linkType: hard
+
+"@pixi/spritesheet@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/spritesheet@npm:7.2.4"
+  peerDependencies:
+    "@pixi/assets": 7.2.4
+    "@pixi/core": 7.2.4
+  checksum: 10c0/da8e63844bb0bd1ffb5e34640d2877792d58ca3ecf350a97e9358a53d6f9171248dc87b12b1868c7b5f7fb459d745c024384decb963bee8d01eaaa926dba5845
+  languageName: node
+  linkType: hard
+
+"@pixi/text-bitmap@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/text-bitmap@npm:7.2.4"
+  peerDependencies:
+    "@pixi/assets": 7.2.4
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+    "@pixi/mesh": 7.2.4
+    "@pixi/text": 7.2.4
+  checksum: 10c0/a7b6784e9439c9f8b02300f7cb76a39a5bb1553e2c3e288650c10fef0bd7f90e30a5f14a80b81c263d74deb5c3e411515ea5246860331a8273025189d10d6521
+  languageName: node
+  linkType: hard
+
+"@pixi/text-html@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/text-html@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/display": 7.2.4
+    "@pixi/sprite": 7.2.4
+    "@pixi/text": 7.2.4
+  checksum: 10c0/eb35bb82b7b956c9bed50678993c0734197a443bd0741783404b6a89390cd97942108977ab2de535972eea46a56839f2e82f5cd7b1dc20bfa7ea75d6598e445b
+  languageName: node
+  linkType: hard
+
+"@pixi/text@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/text@npm:7.2.4"
+  peerDependencies:
+    "@pixi/core": 7.2.4
+    "@pixi/sprite": 7.2.4
+  checksum: 10c0/ddde8bf1e535e65f46c726a71aeedc3351dd2eea783f5fe95607ecb9c201d0eddc006b72af00b25350a922928a07c1d2484dcf1b52f3712facdd7b6c0bb50db0
+  languageName: node
+  linkType: hard
+
+"@pixi/ticker@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/ticker@npm:7.2.4"
+  dependencies:
+    "@pixi/extensions": "npm:7.2.4"
+    "@pixi/settings": "npm:7.2.4"
+    "@pixi/utils": "npm:7.2.4"
+  checksum: 10c0/de78ec3db8f39a919ba88d1f19e2462c602773ec1aa5a4029d517729aa9f910f2ad171c440d1df7d3786dbba8080f72b917f4270d3a5c0aa526db89ebb1bddbd
+  languageName: node
+  linkType: hard
+
+"@pixi/utils@npm:7.2.4":
+  version: 7.2.4
+  resolution: "@pixi/utils@npm:7.2.4"
+  dependencies:
+    "@pixi/color": "npm:7.2.4"
+    "@pixi/constants": "npm:7.2.4"
+    "@pixi/settings": "npm:7.2.4"
+    "@types/earcut": "npm:^2.1.0"
+    earcut: "npm:^2.2.4"
+    eventemitter3: "npm:^4.0.0"
+    url: "npm:^0.11.0"
+  checksum: 10c0/5979b4127b44986ef222f969e80948096bd43d2a2847e7e6a46b8982a08637ef688430f188b834f42ab987b1797873fe6ae7de046248940e1de17c9996d5c0c3
+  languageName: node
+  linkType: hard
+
 "@polka/url@npm:^1.0.0-next.24":
   version: 1.0.0-next.29
   resolution: "@polka/url@npm:1.0.0-next.29"
@@ -474,10 +960,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/css-font-loading-module@npm:^0.0.7":
+  version: 0.0.7
+  resolution: "@types/css-font-loading-module@npm:0.0.7"
+  checksum: 10c0/a74759a14bcc7d60a1a1d863b53b7638d4aa7f88f1d97347426262cc6fe8f9335d8fa80c7e0608cd67e33ff0067608e9b5475a1227a684e1dfad3cac87df1405
+  languageName: node
+  linkType: hard
+
 "@types/deep-eql@npm:*":
   version: 4.0.2
   resolution: "@types/deep-eql@npm:4.0.2"
   checksum: 10c0/bf3f811843117900d7084b9d0c852da9a044d12eb40e6de73b552598a6843c21291a8a381b0532644574beecd5e3491c5ff3a0365ab86b15d59862c025384844
+  languageName: node
+  linkType: hard
+
+"@types/earcut@npm:^2.1.0":
+  version: 2.1.4
+  resolution: "@types/earcut@npm:2.1.4"
+  checksum: 10c0/ab76940f1cc66ac861932f254b8c0344ebdcfed69e356606416d562e17cd112221b08340d52232f73ff1ad08d4dcf9caa5352c73258df4b8a41c9110ba370262
   languageName: node
   linkType: hard
 
@@ -508,6 +1008,13 @@ __metadata:
   dependencies:
     undici-types: "npm:~6.21.0"
   checksum: 10c0/402e0f088c94cabda3cd721546bd8e4e75e098e0b342f6e03b90ca1e19c28986f9650112c64fcfd09fc8cebc0f8b20291a513153e90489331cf666e1e5503e16
+  languageName: node
+  linkType: hard
+
+"@types/offscreencanvas@npm:^2019.6.4":
+  version: 2019.7.3
+  resolution: "@types/offscreencanvas@npm:2019.7.3"
+  checksum: 10c0/6d1dfae721d321cd2b5435f347a0e53b09f33b2f9e9333396480f592823bc323847b8169f7d251d2285cb93dbc1ba2e30741ac5cf4b1c003d660fd4c24526963
   languageName: node
   linkType: hard
 
@@ -770,6 +1277,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@webgpu/types@npm:0.1.21":
+  version: 0.1.21
+  resolution: "@webgpu/types@npm:0.1.21"
+  checksum: 10c0/74de9683b70064aeadcdd31381747650b323e7e2183fb38f90a35f1a79f80ad267c0a2ee5010c264befb3d31ad213dbdffa04897e2808f6b04feff8d66bc53e0
+  languageName: node
+  linkType: hard
+
 "abbrev@npm:^4.0.0":
   version: 4.0.0
   resolution: "abbrev@npm:4.0.0"
@@ -821,6 +1335,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"async-function@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "async-function@npm:1.0.0"
+  checksum: 10c0/669a32c2cb7e45091330c680e92eaeb791bc1d4132d827591e499cd1f776ff5a873e77e5f92d0ce795a8d60f10761dec9ddfe7225a5de680f5d357f67b1aac73
+  languageName: node
+  linkType: hard
+
+"async-generator-function@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "async-generator-function@npm:1.0.0"
+  checksum: 10c0/2c50ef856c543ad500d8d8777d347e3c1ba623b93e99c9263ecc5f965c1b12d2a140e2ab6e43c3d0b85366110696f28114649411cbcd10b452a92a2318394186
+  languageName: node
+  linkType: hard
+
 "axobject-query@npm:^4.1.0":
   version: 4.1.0
   resolution: "axobject-query@npm:4.1.0"
@@ -841,6 +1369,35 @@ __metadata:
   dependencies:
     balanced-match: "npm:^4.0.2"
   checksum: 10c0/8c919869b90f61d533b341d3340be5ee4413232ea89b8246cbc2f38eb014f1d8182785c98a006eaf6111d02dc9eeffefdc240d5ac158625b2ed084dccd4bbf9b
+  languageName: node
+  linkType: hard
+
+"call-bind-apply-helpers@npm:^1.0.1, call-bind-apply-helpers@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "call-bind-apply-helpers@npm:1.0.2"
+  dependencies:
+    es-errors: "npm:^1.3.0"
+    function-bind: "npm:^1.1.2"
+  checksum: 10c0/47bd9901d57b857590431243fea704ff18078b16890a6b3e021e12d279bbf211d039155e27d7566b374d49ee1f8189344bac9833dec7a20cdec370506361c938
+  languageName: node
+  linkType: hard
+
+"call-bound@npm:^1.0.2":
+  version: 1.0.4
+  resolution: "call-bound@npm:1.0.4"
+  dependencies:
+    call-bind-apply-helpers: "npm:^1.0.2"
+    get-intrinsic: "npm:^1.3.0"
+  checksum: 10c0/f4796a6a0941e71c766aea672f63b72bc61234c4f4964dc6d7606e3664c307e7d77845328a8f3359ce39ddb377fed67318f9ee203dea1d47e46165dcf2917644
+  languageName: node
+  linkType: hard
+
+"canvaskit-wasm@npm:^0.41.1":
+  version: 0.41.1
+  resolution: "canvaskit-wasm@npm:0.41.1"
+  dependencies:
+    "@webgpu/types": "npm:0.1.21"
+  checksum: 10c0/222c5d79e47219ba63956b4e0bc359cb07cb89cecbe8ea2733ba229128dbffc94e980c0138de41bdaf374277e58cc97a2622ada29b83ab0fa5d38bc60b3c496c
   languageName: node
   linkType: hard
 
@@ -871,6 +1428,13 @@ __metadata:
   version: 2.1.1
   resolution: "clsx@npm:2.1.1"
   checksum: 10c0/c4c8eb865f8c82baab07e71bfa8897c73454881c4f99d6bc81585aecd7c441746c1399d08363dc096c550cceaf97bd4ce1e8854e1771e9998d9f94c4fe075839
+  languageName: node
+  linkType: hard
+
+"colord@npm:^2.9.3":
+  version: 2.9.3
+  resolution: "colord@npm:2.9.3"
+  checksum: 10c0/9699e956894d8996b28c686afe8988720785f476f59335c80ce852ded76ab3ebe252703aec53d9bef54f6219aea6b960fb3d9a8300058a1d0c0d4026460cd110
   languageName: node
   linkType: hard
 
@@ -948,6 +1512,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"dunder-proto@npm:^1.0.1":
+  version: 1.0.1
+  resolution: "dunder-proto@npm:1.0.1"
+  dependencies:
+    call-bind-apply-helpers: "npm:^1.0.1"
+    es-errors: "npm:^1.3.0"
+    gopd: "npm:^1.2.0"
+  checksum: 10c0/199f2a0c1c16593ca0a145dbf76a962f8033ce3129f01284d48c45ed4e14fea9bbacd7b3610b6cdc33486cef20385ac054948fefc6272fcce645c09468f93031
+  languageName: node
+  linkType: hard
+
+"earcut@npm:^2.2.4":
+  version: 2.2.4
+  resolution: "earcut@npm:2.2.4"
+  checksum: 10c0/01ca51830edd2787819f904ae580087d37351f6048b4565e7add4b3da8a86b7bc19262ab2aa7fdc64129ab03af2d9cec8cccee4d230c82275f97ef285c79aafb
+  languageName: node
+  linkType: hard
+
 "env-paths@npm:^2.2.0":
   version: 2.2.1
   resolution: "env-paths@npm:2.2.1"
@@ -955,10 +1537,33 @@ __metadata:
   languageName: node
   linkType: hard
 
+"es-define-property@npm:^1.0.1":
+  version: 1.0.1
+  resolution: "es-define-property@npm:1.0.1"
+  checksum: 10c0/3f54eb49c16c18707949ff25a1456728c883e81259f045003499efba399c08bad00deebf65cccde8c0e07908c1a225c9d472b7107e558f2a48e28d530e34527c
+  languageName: node
+  linkType: hard
+
+"es-errors@npm:^1.3.0":
+  version: 1.3.0
+  resolution: "es-errors@npm:1.3.0"
+  checksum: 10c0/0a61325670072f98d8ae3b914edab3559b6caa980f08054a3b872052640d91da01d38df55df797fcc916389d77fc92b8d5906cf028f4db46d7e3003abecbca85
+  languageName: node
+  linkType: hard
+
 "es-module-lexer@npm:^2.0.0":
   version: 2.1.0
   resolution: "es-module-lexer@npm:2.1.0"
   checksum: 10c0/93bcf2454fa72d67fe3ccd0abef8ce7933f5840a319513418a643dd8e9c6aa8f49709cecfae02ded722805dd327232d30723a807cc52e6809d6ac697c62c29fb
+  languageName: node
+  linkType: hard
+
+"es-object-atoms@npm:^1.0.0, es-object-atoms@npm:^1.1.1":
+  version: 1.1.2
+  resolution: "es-object-atoms@npm:1.1.2"
+  dependencies:
+    es-errors: "npm:^1.3.0"
+  checksum: 10c0/1772861f094f739d6f41b579cfb9a18579daffeb434552a370a5fbef50a32d22227e27b63fdbb757b7ddd429d1b42fe52ccae7966d9302a2ec221b6f1b41bbc4
   languageName: node
   linkType: hard
 
@@ -1176,6 +1781,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"eventemitter3@npm:^4.0.0":
+  version: 4.0.7
+  resolution: "eventemitter3@npm:4.0.7"
+  checksum: 10c0/5f6d97cbcbac47be798e6355e3a7639a84ee1f7d9b199a07017f1d2f1e2fe236004d14fa5dfaeba661f94ea57805385e326236a6debbc7145c8877fbc0297c6b
+  languageName: node
+  linkType: hard
+
 "expect-type@npm:^1.3.0":
   version: 1.3.0
   resolution: "expect-type@npm:1.3.0"
@@ -1297,6 +1909,51 @@ __metadata:
   languageName: node
   linkType: hard
 
+"function-bind@npm:^1.1.2":
+  version: 1.1.2
+  resolution: "function-bind@npm:1.1.2"
+  checksum: 10c0/d8680ee1e5fcd4c197e4ac33b2b4dce03c71f4d91717292785703db200f5c21f977c568d28061226f9b5900cbcd2c84463646134fd5337e7925e0942bc3f46d5
+  languageName: node
+  linkType: hard
+
+"generator-function@npm:^2.0.0":
+  version: 2.0.1
+  resolution: "generator-function@npm:2.0.1"
+  checksum: 10c0/8a9f59df0f01cfefafdb3b451b80555e5cf6d76487095db91ac461a0e682e4ff7a9dbce15f4ecec191e53586d59eece01949e05a4b4492879600bbbe8e28d6b8
+  languageName: node
+  linkType: hard
+
+"get-intrinsic@npm:^1.2.5, get-intrinsic@npm:^1.3.0":
+  version: 1.3.1
+  resolution: "get-intrinsic@npm:1.3.1"
+  dependencies:
+    async-function: "npm:^1.0.0"
+    async-generator-function: "npm:^1.0.0"
+    call-bind-apply-helpers: "npm:^1.0.2"
+    es-define-property: "npm:^1.0.1"
+    es-errors: "npm:^1.3.0"
+    es-object-atoms: "npm:^1.1.1"
+    function-bind: "npm:^1.1.2"
+    generator-function: "npm:^2.0.0"
+    get-proto: "npm:^1.0.1"
+    gopd: "npm:^1.2.0"
+    has-symbols: "npm:^1.1.0"
+    hasown: "npm:^2.0.2"
+    math-intrinsics: "npm:^1.1.0"
+  checksum: 10c0/9f4ab0cf7efe0fd2c8185f52e6f637e708f3a112610c88869f8f041bb9ecc2ce44bf285dfdbdc6f4f7c277a5b88d8e94a432374d97cca22f3de7fc63795deb5d
+  languageName: node
+  linkType: hard
+
+"get-proto@npm:^1.0.1":
+  version: 1.0.1
+  resolution: "get-proto@npm:1.0.1"
+  dependencies:
+    dunder-proto: "npm:^1.0.1"
+    es-object-atoms: "npm:^1.0.0"
+  checksum: 10c0/9224acb44603c5526955e83510b9da41baf6ae73f7398875fba50edc5e944223a89c4a72b070fcd78beb5f7bdda58ecb6294adc28f7acfc0da05f76a2399643c
+  languageName: node
+  linkType: hard
+
 "glob-parent@npm:^6.0.2":
   version: 6.0.2
   resolution: "glob-parent@npm:6.0.2"
@@ -1320,10 +1977,33 @@ __metadata:
   languageName: node
   linkType: hard
 
+"gopd@npm:^1.2.0":
+  version: 1.2.0
+  resolution: "gopd@npm:1.2.0"
+  checksum: 10c0/50fff1e04ba2b7737c097358534eacadad1e68d24cccee3272e04e007bed008e68d2614f3987788428fd192a5ae3889d08fb2331417e4fc4a9ab366b2043cead
+  languageName: node
+  linkType: hard
+
 "graceful-fs@npm:^4.2.6":
   version: 4.2.11
   resolution: "graceful-fs@npm:4.2.11"
   checksum: 10c0/386d011a553e02bc594ac2ca0bd6d9e4c22d7fa8cfbfc448a6d148c59ea881b092db9dbe3547ae4b88e55f1b01f7c4a2ecc53b310c042793e63aa44cf6c257f2
+  languageName: node
+  linkType: hard
+
+"has-symbols@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "has-symbols@npm:1.1.0"
+  checksum: 10c0/dde0a734b17ae51e84b10986e651c664379018d10b91b6b0e9b293eddb32f0f069688c841fb40f19e9611546130153e0a2a48fd7f512891fb000ddfa36f5a20e
+  languageName: node
+  linkType: hard
+
+"hasown@npm:^2.0.2":
+  version: 2.0.4
+  resolution: "hasown@npm:2.0.4"
+  dependencies:
+    function-bind: "npm:^1.1.2"
+  checksum: 10c0/2d8de939e270b70618f8cebb69746620db10617dbb495bc66ddad326955ea24d3ca4af133aff3eb7c1853e0218f867bc2b050ec26fe02e3aea58f880ffc5e506
   languageName: node
   linkType: hard
 
@@ -1384,6 +2064,13 @@ __metadata:
   version: 4.0.0
   resolution: "isexe@npm:4.0.0"
   checksum: 10c0/5884815115bceac452877659a9c7726382531592f43dc29e5d48b7c4100661aed54018cb90bd36cb2eaeba521092570769167acbb95c18d39afdccbcca06c5ce
+  languageName: node
+  linkType: hard
+
+"ismobilejs@npm:^1.1.0":
+  version: 1.1.1
+  resolution: "ismobilejs@npm:1.1.1"
+  checksum: 10c0/3f15f3bd8fe2290bc2f7398c95ceee7525db7d8cf76b8def201c19c49b3a37be33d9ecedc4e316aadcc67a70859ae491981e07cf998db1ec3e5ad0df905bc16a
   languageName: node
   linkType: hard
 
@@ -1593,6 +2280,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"math-intrinsics@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "math-intrinsics@npm:1.1.0"
+  checksum: 10c0/7579ff94e899e2f76ab64491d76cf606274c874d8f2af4a442c016bd85688927fcfca157ba6bf74b08e9439dc010b248ce05b96cc7c126a354c3bae7fcb48b7f
+  languageName: node
+  linkType: hard
+
 "minimatch@npm:^10.2.2, minimatch@npm:^10.2.4":
   version: 10.2.5
   resolution: "minimatch@npm:10.2.5"
@@ -1686,6 +2380,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"object-inspect@npm:^1.13.3, object-inspect@npm:^1.13.4":
+  version: 1.13.4
+  resolution: "object-inspect@npm:1.13.4"
+  checksum: 10c0/d7f8711e803b96ea3191c745d6f8056ce1f2496e530e6a19a0e92d89b0fa3c76d910c31f0aa270432db6bd3b2f85500a376a83aaba849a8d518c8845b3211692
+  languageName: node
+  linkType: hard
+
 "obug@npm:^2.1.0, obug@npm:^2.1.1":
   version: 2.1.1
   resolution: "obug@npm:2.1.1"
@@ -1766,15 +2467,28 @@ __metadata:
   dependencies:
     "@eslint/compat": "npm:^2.0.4"
     "@eslint/js": "npm:^10.0.1"
+    "@pixi/core": "npm:7.2.4"
+    "@pixi/display": "npm:7.2.4"
+    "@pixi/graphics": "npm:7.2.4"
+    "@pixi/mesh": "npm:7.2.4"
+    "@pixi/mesh-extras": "npm:7.2.4"
+    "@pixi/particle-container": "npm:7.2.4"
+    "@pixi/prepare": "npm:7.2.4"
+    "@pixi/sprite": "npm:7.2.4"
+    "@pixi/sprite-tiling": "npm:7.2.4"
+    "@pixi/text": "npm:7.2.4"
     "@sveltejs/adapter-auto": "npm:^7.0.1"
     "@sveltejs/kit": "npm:^2.57.0"
     "@sveltejs/vite-plugin-svelte": "npm:^7.0.0"
     "@types/node": "npm:^22"
     "@vitest/browser-playwright": "npm:^4.1.3"
+    canvaskit-wasm: "npm:^0.41.1"
     eslint: "npm:^10.2.0"
     eslint-config-prettier: "npm:^10.1.8"
     eslint-plugin-svelte: "npm:^3.17.0"
     globals: "npm:^17.4.0"
+    pixi.js: "npm:7.2.4"
+    pixi.js-legacy: "npm:7.2.4"
     playwright: "npm:^1.59.1"
     prettier: "npm:^3.8.1"
     prettier-plugin-svelte: "npm:^3.5.1"
@@ -1787,6 +2501,63 @@ __metadata:
     vitest-browser-svelte: "npm:^2.1.0"
   languageName: unknown
   linkType: soft
+
+"pixi.js-legacy@npm:7.2.4":
+  version: 7.2.4
+  resolution: "pixi.js-legacy@npm:7.2.4"
+  dependencies:
+    "@pixi/canvas-display": "npm:7.2.4"
+    "@pixi/canvas-extract": "npm:7.2.4"
+    "@pixi/canvas-graphics": "npm:7.2.4"
+    "@pixi/canvas-mesh": "npm:7.2.4"
+    "@pixi/canvas-particle-container": "npm:7.2.4"
+    "@pixi/canvas-prepare": "npm:7.2.4"
+    "@pixi/canvas-renderer": "npm:7.2.4"
+    "@pixi/canvas-sprite": "npm:7.2.4"
+    "@pixi/canvas-sprite-tiling": "npm:7.2.4"
+    "@pixi/canvas-text": "npm:7.2.4"
+    pixi.js: "npm:7.2.4"
+  checksum: 10c0/5cbd80446c02d2c13d0d745aeccc55983999f1f6f11c5b194a037fa18cffac5a2a5b384e0747984ea6b0730edb6b528e5ebad5f1c55def84d08ee200e1835852
+  languageName: node
+  linkType: hard
+
+"pixi.js@npm:7.2.4":
+  version: 7.2.4
+  resolution: "pixi.js@npm:7.2.4"
+  dependencies:
+    "@pixi/accessibility": "npm:7.2.4"
+    "@pixi/app": "npm:7.2.4"
+    "@pixi/assets": "npm:7.2.4"
+    "@pixi/compressed-textures": "npm:7.2.4"
+    "@pixi/core": "npm:7.2.4"
+    "@pixi/display": "npm:7.2.4"
+    "@pixi/events": "npm:7.2.4"
+    "@pixi/extensions": "npm:7.2.4"
+    "@pixi/extract": "npm:7.2.4"
+    "@pixi/filter-alpha": "npm:7.2.4"
+    "@pixi/filter-blur": "npm:7.2.4"
+    "@pixi/filter-color-matrix": "npm:7.2.4"
+    "@pixi/filter-displacement": "npm:7.2.4"
+    "@pixi/filter-fxaa": "npm:7.2.4"
+    "@pixi/filter-noise": "npm:7.2.4"
+    "@pixi/graphics": "npm:7.2.4"
+    "@pixi/mesh": "npm:7.2.4"
+    "@pixi/mesh-extras": "npm:7.2.4"
+    "@pixi/mixin-cache-as-bitmap": "npm:7.2.4"
+    "@pixi/mixin-get-child-by-name": "npm:7.2.4"
+    "@pixi/mixin-get-global-position": "npm:7.2.4"
+    "@pixi/particle-container": "npm:7.2.4"
+    "@pixi/prepare": "npm:7.2.4"
+    "@pixi/sprite": "npm:7.2.4"
+    "@pixi/sprite-animated": "npm:7.2.4"
+    "@pixi/sprite-tiling": "npm:7.2.4"
+    "@pixi/spritesheet": "npm:7.2.4"
+    "@pixi/text": "npm:7.2.4"
+    "@pixi/text-bitmap": "npm:7.2.4"
+    "@pixi/text-html": "npm:7.2.4"
+  checksum: 10c0/fc5a39422e3e71ea11fbe681ccead007be0e0f8af2b770e769d73041d2f34bab1a9204e318f90f2077d101312799a0e6d4a54a3a1f08a34a77ed0f88f4244db5
+  languageName: node
+  linkType: hard
 
 "playwright-core@npm:1.60.0":
   version: 1.60.0
@@ -1909,10 +2680,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"punycode@npm:^1.4.1":
+  version: 1.4.1
+  resolution: "punycode@npm:1.4.1"
+  checksum: 10c0/354b743320518aef36f77013be6e15da4db24c2b4f62c5f1eb0529a6ed02fbaf1cb52925785f6ab85a962f2b590d9cd5ad730b70da72b5f180e2556b8bd3ca08
+  languageName: node
+  linkType: hard
+
 "punycode@npm:^2.1.0":
   version: 2.3.1
   resolution: "punycode@npm:2.3.1"
   checksum: 10c0/14f76a8206bc3464f794fb2e3d3cc665ae416c01893ad7a02b23766eb07159144ee612ad67af5e84fa4479ccfe67678c4feb126b0485651b302babf66f04f9e9
+  languageName: node
+  linkType: hard
+
+"qs@npm:^6.12.3":
+  version: 6.15.2
+  resolution: "qs@npm:6.15.2"
+  dependencies:
+    side-channel: "npm:^1.1.0"
+  checksum: 10c0/e6fd5f6f0aab06d480fe9ab15cebfc4ce4235303e2f91dc69a8f7f4df1e668a61c11d1cfbabacf4295cbbeb7b670ed23db45307480726259761f98e5695e93a7
   languageName: node
   linkType: hard
 
@@ -2019,6 +2806,54 @@ __metadata:
   version: 3.0.0
   resolution: "shebang-regex@npm:3.0.0"
   checksum: 10c0/1dbed0726dd0e1152a92696c76c7f06084eb32a90f0528d11acd764043aacf76994b2fb30aa1291a21bd019d6699164d048286309a278855ee7bec06cf6fb690
+  languageName: node
+  linkType: hard
+
+"side-channel-list@npm:^1.0.0":
+  version: 1.0.1
+  resolution: "side-channel-list@npm:1.0.1"
+  dependencies:
+    es-errors: "npm:^1.3.0"
+    object-inspect: "npm:^1.13.4"
+  checksum: 10c0/d346c787fd2f9f1c2fdea14f00e8250118db0e7596d85a6cb9faa75f105d31a73a8f7a341c93d7df2a2429098c3d37a77bd3be9e88c37094b8c01807bc77c7a2
+  languageName: node
+  linkType: hard
+
+"side-channel-map@npm:^1.0.1":
+  version: 1.0.1
+  resolution: "side-channel-map@npm:1.0.1"
+  dependencies:
+    call-bound: "npm:^1.0.2"
+    es-errors: "npm:^1.3.0"
+    get-intrinsic: "npm:^1.2.5"
+    object-inspect: "npm:^1.13.3"
+  checksum: 10c0/010584e6444dd8a20b85bc926d934424bd809e1a3af941cace229f7fdcb751aada0fb7164f60c2e22292b7fa3c0ff0bce237081fd4cdbc80de1dc68e95430672
+  languageName: node
+  linkType: hard
+
+"side-channel-weakmap@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "side-channel-weakmap@npm:1.0.2"
+  dependencies:
+    call-bound: "npm:^1.0.2"
+    es-errors: "npm:^1.3.0"
+    get-intrinsic: "npm:^1.2.5"
+    object-inspect: "npm:^1.13.3"
+    side-channel-map: "npm:^1.0.1"
+  checksum: 10c0/71362709ac233e08807ccd980101c3e2d7efe849edc51455030327b059f6c4d292c237f94dc0685031dd11c07dd17a68afde235d6cf2102d949567f98ab58185
+  languageName: node
+  linkType: hard
+
+"side-channel@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "side-channel@npm:1.1.0"
+  dependencies:
+    es-errors: "npm:^1.3.0"
+    object-inspect: "npm:^1.13.3"
+    side-channel-list: "npm:^1.0.0"
+    side-channel-map: "npm:^1.0.1"
+    side-channel-weakmap: "npm:^1.0.2"
+  checksum: 10c0/cb20dad41eb032e6c24c0982e1e5a24963a28aa6122b4f05b3f3d6bf8ae7fd5474ef382c8f54a6a3ab86e0cac4d41a23bd64ede3970e5bfb50326ba02a7996e6
   languageName: node
   linkType: hard
 
@@ -2254,6 +3089,16 @@ __metadata:
   dependencies:
     punycode: "npm:^2.1.0"
   checksum: 10c0/4ef57b45aa820d7ac6496e9208559986c665e49447cb072744c13b66925a362d96dd5a46c4530a6b8e203e5db5fe849369444440cb22ecfc26c679359e5dfa3c
+  languageName: node
+  linkType: hard
+
+"url@npm:^0.11.0":
+  version: 0.11.4
+  resolution: "url@npm:0.11.4"
+  dependencies:
+    punycode: "npm:^1.4.1"
+    qs: "npm:^6.12.3"
+  checksum: 10c0/cc93405ae4a9b97a2aa60ca67f1cb1481c0221cb4725a7341d149be5e2f9cfda26fd432d64dbbec693d16593b68b8a46aad8e5eab21f814932134c9d8620c662
   languageName: node
   linkType: hard
 

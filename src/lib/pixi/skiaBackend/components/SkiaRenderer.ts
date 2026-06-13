@@ -1,4 +1,4 @@
-import { type Canvas, type Color as skColor, type Surface } from 'canvaskit-wasm';
+import { type Canvas, type Color as skColor, type Surface } from '$lib/third_party/skia';
 import { Color, GraphicsGeometry, type Application } from 'pixi.js-legacy';
 import { syncDrawData } from '../converters/syncDrawData';
 import type { DrawData } from '../types';
@@ -61,10 +61,14 @@ export default class SkiaRenderer {
 		if (running) this._run();
 	}
 
-	render() {
+	render(canvas?: Canvas) {
 		if (this._surface.isDeleted()) throw new Error('Surface is deleted');
 
-		this._surface.requestAnimationFrame(this._render);
+		if (canvas) {
+			this._render(canvas);
+		} else {
+			this._surface.requestAnimationFrame(this._render);
+		}
 	}
 
 	private _render(canvas: Canvas) {

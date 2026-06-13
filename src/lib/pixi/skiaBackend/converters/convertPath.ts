@@ -1,7 +1,7 @@
-import type { PathBuilder } from 'canvaskit-wasm';
+import type { PathBuilder } from '$lib/third_party/skia';
 import { Polygon, SHAPES, type GraphicsData, type IShape } from 'pixi.js';
-import ensureWinding from '../utils/ensureWinding';
 import { ensureSkia } from '../skia';
+import ensureWinding from '../utils/ensureWinding';
 
 /**
  * PIXI работает в OpenGL формате, а Skia это классическая библиотека для 2D графики.

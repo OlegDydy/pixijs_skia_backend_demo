@@ -42,13 +42,7 @@ export function exampleScene() {
 	const s = 0.5;
 	g2.beginHole().moveTo(-50 * s, -75 * s).lineTo(-50 * s, 75 * s).lineTo(50 * s, 75 * s).lineTo(50 * s, -75 * s).closePath().endHole();
 
-	// rect and rect
-	// g2.moveTo(-50, -75).lineTo(50, -75).lineTo(50, 75).lineTo(-50, 75).closePath();
-	// g2.beginHole().moveTo(0, 0).lineTo(100, 0).lineTo(100, 150).lineTo(0, 150).closePath().endHole();
-	// g2.beginHole().moveTo(0, 0).lineTo(0, 150).lineTo(100, 150).lineTo(100, 0).closePath().endHole();
-
 	g2.endFill();
-	// g2.beginFill('#0000ff').drawRect(-50, -75, 100, 150).drawRect(0, 0, 100, 150).endFill();
 	g2.position.set(120, 60);
 	g2.angle = 15;
 	g2.scale.set(1.5, 1.7);

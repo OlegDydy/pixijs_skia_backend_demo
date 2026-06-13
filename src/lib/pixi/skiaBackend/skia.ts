@@ -1,6 +1,5 @@
-import type { CanvasKit } from "canvaskit-wasm";
-import CanvasKitInit from "canvaskit-wasm";
-import skiaWasmUrl from 'canvaskit-wasm/bin/canvaskit.wasm?url';
+import CanvasKitInit, { type CanvasKit } from '$lib/third_party/skia';
+import skiaWasmUrl from '$lib/third_party/skia/canvaskit.wasm?url';
 
 let canvasKit: CanvasKit | null = null;
 export async function initializeSkia() {

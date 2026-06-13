@@ -1,7 +1,7 @@
 import type { GraphicsGeometry } from 'pixi.js';
 import type { DrawData, Drawing } from '../types';
-import { convertPath } from './convertPath';
 import convertFill from './convertFill';
+import { convertPath } from './convertPath';
 import convertStroke from './convertStroke';
 
 /** @todo Использование защищенных полей обычно не самая хорошая идея (впрочем как и monkey-patching) */

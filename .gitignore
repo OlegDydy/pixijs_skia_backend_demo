@@ -25,3 +25,5 @@ vite.config.ts.timestamp-*
 # Yarn PnP
 .pnp.cjs
 .pnp.loader.mjs
+
+/third_party

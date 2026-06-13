@@ -1,4 +1,4 @@
-import type { Paint } from 'canvaskit-wasm';
+import type { Paint } from '$lib/third_party/skia';
 import { Color, type Texture } from 'pixi.js';
 import { ensureSkia } from '../skia';
 
@@ -10,10 +10,10 @@ type PaintServer = {
 
 /** @todo Gradients and Image */
 export default function convertColor(result: Paint, paintServer: PaintServer): Paint {
-	const canvasKit = ensureSkia();
+	const kit = ensureSkia();
 
 	const [r, g, b] = new Color(paintServer.color).toRgbArray();
-	result.setColor(canvasKit.Color4f(r, g, b, paintServer.alpha));
+	result.setColor(kit.Color4f(r, g, b, paintServer.alpha));
 
 	return result;
 }

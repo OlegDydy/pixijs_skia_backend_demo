@@ -1,13 +1,13 @@
-import type { Paint } from 'canvaskit-wasm';
+import type { Paint } from '$lib/third_party/skia';
 import type { FillStyle } from 'pixi.js';
 import { ensureSkia } from '../skia';
 import convertColor from './convertColor';
 
 export default function convertFill(fill: FillStyle): Paint {
-	const canvasKit = ensureSkia();
+	const kit = ensureSkia();
 
-	const result = new canvasKit.Paint();
-	result.setStyle(canvasKit.PaintStyle.Fill);
+	const result = new kit.Paint();
+	result.setStyle(kit.PaintStyle.Fill);
 	result.setAntiAlias(true);
 
 	return convertColor(result, fill);

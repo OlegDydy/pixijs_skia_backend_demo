@@ -1,4 +1,4 @@
-import type { Paint, Path } from 'canvaskit-wasm';
+import type { Paint, Path } from '$lib/third_party/skia';
 
 export type Drawing = {
 	fill: Paint | null;

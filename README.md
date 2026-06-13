@@ -1,42 +1,43 @@
-# sv
+# PIXI.js on Skia backend Example program
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Данный проект демонстрирует использование библиотеки Skia для отрисовки сцены PIXI.js.
 
-## Creating a project
+Весь код привязки сосредоточен в директории: `src/lib/pixi`.
 
-If you're seeing this, you've probably already done this step. Congrats!
+В проекте используется кастомная версия Skia CanvasKit с поддержкой PDF.
+Она лежит в директории: `src/lib/third_party/skia`.
 
-```sh
-# create a new project
-npx sv create my-app
-```
+## Запуск проекта
 
-To recreate this project with the same configuration:
+Установить зависимости:
 
 ```sh
-# recreate this project
-npx sv@0.15.3 create --template minimal --types ts --add prettier eslint vitest="usages:unit,component" --install yarn pixi-skia-glue
+yarn
 ```
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Запустить Dev-сервер
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+yarn dev
 ```
 
-## Building
+## Сборка кастомной версии Skia 
 
-To create a production version of your app:
+> [!WARNING]
+> Сборка при первом запуске скачивает более 6 ГиБ исходников и всяких инструментов!
+
+В проект уже зашита пропатченая версия, но если нужно проверить результат или нужна какая-то другая версия
+то можно воспользоваться следующим и командами
 
 ```sh
-npm run build
+# Стандартные настройки
+docker/build-skia.sh
+
+# Если нужна другая версия
+SKIA_VERSION=canvaskit/0.39.0 docker/build-skia.sh
 ```
 
-You can preview the production build with `npm run preview`.
+Но второй способ может отвалиться так как на репозитория накладываются кастомные патчи и если целевая версия
+будет сильно отличаться от той на которую писался патч (а это `canvaskit/0.39.0`) то сборка не пройдёт.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Результаты сборки падают в директорию [src/lib/third_party/skia](src/lib/third_party/skia)

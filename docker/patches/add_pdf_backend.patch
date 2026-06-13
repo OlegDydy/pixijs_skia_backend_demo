@@ -1,0 +1,429 @@
+diff --git a/modules/canvaskit/BUILD.gn b/modules/canvaskit/BUILD.gn
+index eb0c870c5e..975507a2e2 100644
+--- a/modules/canvaskit/BUILD.gn
++++ b/modules/canvaskit/BUILD.gn
+@@ -122,6 +122,9 @@ skia_wasm_lib("canvaskit") {
+     "WasmCommon.h",
+     "canvaskit_bindings.cpp",
+   ]
++  if (skia_canvaskit_enable_pdf) {
++    sources += ["pdf_bindings.cpp"]
++  }
+   if (skia_canvaskit_enable_paragraph) {
+     sources += [
+       "paragraph_bindings.cpp",
+@@ -272,6 +275,13 @@ skia_wasm_lib("canvaskit") {
+     ]
+   }
+ 
++  if (skia_canvaskit_enable_pdf) {
++    ldflags += [
++      "--pre-js",
++      rebase_path("pdf.js"),
++    ]
++  }
++
+   if (skia_canvaskit_enable_font) {
+     ldflags += [
+       "--pre-js",
+@@ -343,6 +353,7 @@ skia_wasm_lib("canvaskit") {
+     "-sFORCE_FILESYSTEM=0",
+     "-sFILESYSTEM=0",
+     "-sMODULARIZE",
++    "-sEXPORT_ES6",
+     "-sNO_EXIT_RUNTIME=1",
+     "-sINITIAL_MEMORY=128MB",
+     "-sWASM",
+diff --git a/modules/canvaskit/Makefile b/modules/canvaskit/Makefile
+index ca909b9614..39a71da67d 100644
+--- a/modules/canvaskit/Makefile
++++ b/modules/canvaskit/Makefile
+@@ -28,6 +28,14 @@ release_cpu:
+ 	cp ../../out/canvaskit_wasm/canvaskit.js   ./build/
+ 	cp ../../out/canvaskit_wasm/canvaskit.wasm ./build/
+ 
++release_pdf:
++	# Does an incremental build where possible.
++	./compile.sh enable_pdf
++	- rm -rf build/
++	mkdir build
++	cp ../../out/canvaskit_wasm/canvaskit.js   ./build/
++	cp ../../out/canvaskit_wasm/canvaskit.wasm ./build/
++
+ release_webgpu:
+ 	# Does an incremental build where possible.
+ 	./compile.sh use_webgpu
+@@ -60,6 +68,14 @@ debug_cpu:
+ 	cp ../../out/canvaskit_wasm_debug/canvaskit.js   ./build/
+ 	cp ../../out/canvaskit_wasm_debug/canvaskit.wasm ./build/
+ 
++debug_pdf:
++	# Does an incremental build where possible.
++	./compile.sh debug_build enable_pdf
++	- rm -rf build/
++	mkdir build
++	cp ../../out/canvaskit_wasm_debug/canvaskit.js   ./build/
++	cp ../../out/canvaskit_wasm_debug/canvaskit.wasm ./build/
++
+ debug_webgpu:
+ 	# Does an incremental build where possible.
+ 	./compile.sh debug_build use_webgpu
+diff --git a/modules/canvaskit/canvaskit.gni b/modules/canvaskit/canvaskit.gni
+index 390cca9230..cff8af76cb 100644
+--- a/modules/canvaskit/canvaskit.gni
++++ b/modules/canvaskit/canvaskit.gni
+@@ -22,6 +22,7 @@ declare_args() {
+   skia_canvaskit_legacy_draw_vertices_blend_mode = false
+   skia_canvaskit_enable_webgpu = false
+   skia_canvaskit_enable_webgl = false
++  skia_canvaskit_enable_pdf = false
+ }
+ 
+ # Assert that skia_canvaskit_profile_build implies release mode.
+diff --git a/modules/canvaskit/compile.sh b/modules/canvaskit/compile.sh
+index 64b2862d4f..c485cfe804 100755
+--- a/modules/canvaskit/compile.sh
++++ b/modules/canvaskit/compile.sh
+@@ -164,6 +164,11 @@ if [[ $@ == *no_paragraph* ]] || [[ $@ == *primitive_shaper* ]] || [[ $@ == *no_
+   ENABLE_PARAGRAPH="false"
+ fi
+ 
++ENABLE_PDF="false"
++if [[ $@ == *enable_pdf* ]]; then
++  ENABLE_PDF="true"
++fi
++
+ DO_DECODE="true"
+ if [[ $@ == *no_codecs* ]]; then
+   echo "Omitting codecs"
+@@ -250,7 +255,8 @@ echo "Compiling"
+   \
+   skia_enable_skshaper=true \
+   skia_enable_skparagraph=true \
+-  skia_enable_pdf=false \
++  skia_enable_pdf=${ENABLE_PDF} \
++  skia_canvaskit_enable_pdf=${ENABLE_PDF}\
+   skia_canvaskit_enable_rt_shader=true \
+   skia_canvaskit_force_tracing=${FORCE_TRACING} \
+   skia_canvaskit_profile_build=${PROFILE_BUILD} \
+diff --git a/modules/canvaskit/externs.js b/modules/canvaskit/externs.js
+index 988f377a7c..2658f9a169 100644
+--- a/modules/canvaskit/externs.js
++++ b/modules/canvaskit/externs.js
+@@ -167,6 +167,25 @@ var CanvasKit = {
+     _size: function() {},
+   },
+ 
++	MakePDFDocument: function() {},
++	PDFMetadata: function() {},
++	PDFDocument: {
++		prototype: {
++			beginPage: function() {},
++			endPage: function() {},
++			close: function() {},
++			abort: function() {},
++			// Private API
++			_beginPage: function() {},
++			_endPage: function() {},
++			_abort: function() {},
++			_close: function() {},
++			_readResultData: function() {},
++		},
++		// private API (from C++ bindings)
++		_Make: function() {}
++	},
++
+   Paragraph: {
+     // public API (from C++ bindings)
+     didExceedMaxLines: function() {},
+diff --git a/modules/canvaskit/pdf.js b/modules/canvaskit/pdf.js
+new file mode 100644
+index 0000000000..4baac666ff
+--- /dev/null
++++ b/modules/canvaskit/pdf.js
+@@ -0,0 +1,131 @@
++(function (CanvasKit) {
++	var E_CLOSED_DOCUMENT = 'Document is closed';
++
++	// Initialize after module load
++	CanvasKit._extraInitializations = CanvasKit._extraInitializations || [];
++	CanvasKit._extraInitializations.push(function () {
++		/** @param {number} width @param {number} height @param {CanvasKit.Rect} [contentRect] */
++		CanvasKit.PDFDocument.prototype.beginPage = function (width, height, contentRect) {
++			if (this._closed) throw new Error(E_CLOSED_DOCUMENT);
++
++			return this._beginPage(width, height, contentRect);
++		};
++
++		CanvasKit.PDFDocument.prototype.endPage = function () {
++			if (this._closed) throw new Error(E_CLOSED_DOCUMENT);
++
++			return this._endPage();
++		};
++
++		CanvasKit.PDFDocument.prototype.close = function () {
++			if (this._closed) throw new Error(E_CLOSED_DOCUMENT);
++
++			this._closed = true;
++			const result = new Uint8Array(this._close());
++			this._readResultData(result);
++			return result;
++		};
++
++		CanvasKit.PDFDocument.prototype.abort = function () {
++			if (this._closed) throw new Error(E_CLOSED_DOCUMENT);
++
++			this._closed = true;
++			return this._abort();
++		};
++	});
++
++	/** @typedef {{title: string; author: string; subject: string; keywords: string; creator: string; creation: Date; modified: Date; rasterDPI: number; encodingQuality: number; compressionLevel: -1 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7| 8 | 9}} PDFMetadata */
++
++	/** @param {PDFMetadata} metadata */
++	CanvasKit.MakePDFDocument = function (metadata) {
++		if (metadata['_deleted']) throw new Error('This metadata object is deleted');
++
++		var result = CanvasKit.PDFDocument._Make(metadata);
++		metadata.delete();
++		return result;
++	};
++
++	CanvasKit.PDFMetadata = function (s) {
++		var title = storeString(s, 'title');
++		var author = storeString(s, 'author');
++		var subject = storeString(s, 'subject');
++		var keywords = storeString(s, 'keywords');
++		var creator = storeString(s, 'creator');
++
++		function free() {
++			if (s['_deleted']) return;
++
++			s['_deleted'] = true;
++			if (title) {
++				CanvasKit._free(title);
++				title = null;
++			}
++			if (author) {
++				CanvasKit._free(author);
++				author = null;
++			}
++			if (subject) {
++				CanvasKit._free(subject);
++				subject = null;
++			}
++			if (keywords) {
++				CanvasKit._free(keywords);
++				keywords = null;
++			}
++			if (creator) {
++				CanvasKit._free(creator);
++				creator = null;
++			}
++		}
++
++		s['creation'] = dateTime(s['creation'] || new Date());
++		s['modified'] = dateTime(s['modified'] || new Date());
++		s['rasterDPI'] = s['rasterDPI'] || 72.0;
++		s['encodingQuality'] = s['encodingQuality'] || 101;
++		s['compressionLevel'] = s['compressionLevel'] || -1;
++		s['delete'] = free;
++		return s;
++	};
++
++	/** @param {Record<string, any>} target @param {string} key @param {string} value */
++	function storeString(target, key) {
++		var str = target[key];
++		var ptr = '_' + key;
++		var len = ptr + 'Len';
++
++		if (typeof str == 'string') {
++			target[ptr] = stringToNewUTF8(str);
++			target[len] = lengthBytesUTF8(str) + 1;
++		} else {
++			target[ptr] = nullptr;
++			target[len] = 0;
++		}
++		return target[ptr];
++	}
++
++	/** @param {Date | null} [date] */
++	function dateTime(date) {
++		var result = {
++			['timeZoneMinutes']: 0,
++			['year']: 0,
++			['month']: 0,
++			['dayOfWeek']: 0,
++			['day']: 0,
++			['hour']: 0,
++			['minute']: 0,
++			['second']: 0
++		};
++		if (date instanceof Date) {
++			result['timeZoneMinutes'] = date.getTimezoneOffset();
++			result['year'] = date.getFullYear();
++			result['month'] = date.getMonth() + 1;
++			result['dayOfWeek'] = date.getDay();
++			result['day'] = date.getDate();
++			result['hour'] = date.getHours();
++			result['minute'] = date.getMinutes();
++			result['second'] = date.getSeconds();
++		}
++
++		return result;
++	}
++})(Module);
+diff --git a/modules/canvaskit/pdf_bindings.cpp b/modules/canvaskit/pdf_bindings.cpp
+new file mode 100644
+index 0000000000..c684531db6
+--- /dev/null
++++ b/modules/canvaskit/pdf_bindings.cpp
+@@ -0,0 +1,148 @@
++/*
++ * Copyright 2019 Google LLC
++ *
++ * Use of this source code is governed by a BSD-style license that can be
++ * found in the LICENSE file.
++ */
++
++#include "include/docs/SkPDFDocument.h"
++#include "include/docs/SkPDFJpegHelpers.h"
++
++#include "src/pdf/SkPDFDocumentPriv.h"
++
++#include <emscripten.h>
++#include <emscripten/bind.h>
++#include "modules/canvaskit/WasmCommon.h"
++
++#include <cstdint>
++#include <memory>
++#include <string>
++
++using namespace emscripten;
++using namespace skia_private;
++
++struct SimplePDFMetadata {
++    WASMPointerU8 _title;
++    size_t _titleLen;
++
++    WASMPointerU8 _author;
++    size_t _authorLen;
++
++    WASMPointerU8 _subject;
++    size_t _subjectLen;
++
++    WASMPointerU8 _keywords;
++    size_t _keywordsLen;
++
++    WASMPointerU8 _creator;
++    size_t _creatorLen;
++
++    SkPDF::DateTime creation;
++    SkPDF::DateTime modified;
++    SkScalar rasterDPI;
++    int encodingQuality;
++    int compressionLevel;
++};
++
++void loadMetadata(SkPDF::Metadata& result, const SimplePDFMetadata& js) {
++		result.jpegDecoder = SkPDF::JPEG::Decode;
++		result.jpegEncoder = SkPDF::JPEG::Encode;
++
++    if (js._title) result.fTitle.set(reinterpret_cast<const char*>(js._title), js._titleLen);
++    if (js._author) result.fAuthor.set(reinterpret_cast<const char*>(js._author), js._authorLen);
++    if (js._subject) result.fSubject.set(reinterpret_cast<const char*>(js._subject), js._subjectLen);
++    if (js._keywords)
++        result.fKeywords.set(reinterpret_cast<const char*>(js._keywords), js._keywordsLen);
++    if (js._creator) result.fCreator.set(reinterpret_cast<const char*>(js._creator), js._creatorLen);
++
++    result.fCreation = js.creation;
++    result.fModified = js.modified;
++    if (js.rasterDPI >= 0) result.fRasterDPI = js.rasterDPI;
++    if (js.encodingQuality >= 0) result.fEncodingQuality = js.encodingQuality;
++    if (-1 <= js.compressionLevel && js.compressionLevel <= 9)
++        result.fCompressionLevel =
++                static_cast<SkPDF::Metadata::CompressionLevel>(js.compressionLevel);
++}
++
++class JSPDFDocument {
++private:
++    SkDynamicMemoryWStream _stream;
++    sk_sp<SkDocument> _document;
++
++public:
++    JSPDFDocument(const SimplePDFMetadata& jsMetadata) {
++        SkPDF::Metadata metadata = SkPDF::Metadata();
++        loadMetadata(metadata, jsMetadata);
++
++        _stream = SkDynamicMemoryWStream();
++        _document = SkPDF::MakeDocument(&_stream, metadata);
++    }
++
++    SkCanvas* beginPage(SkScalar width, SkScalar height, const WASMPointerF32 contentPtr = 0) {
++        SkRect* content = reinterpret_cast<SkRect*>(contentPtr);
++        return _document->beginPage(width, height, content);
++    }
++
++    void endPage() { _document->endPage(); }
++
++    size_t close() {
++        _document->close();
++        return _stream.bytesWritten();
++    }
++
++    void abort() {
++        _document->abort();
++    }
++
++    void readResultData(emscripten::val jsBuffer) {
++        sk_sp<SkData> data = _stream.detachAsData();
++
++        size_t dataSize = data->size();
++        auto dataPtr = reinterpret_cast<const unsigned char*>(data->data());
++        jsBuffer.call<void>("set", emscripten::val(emscripten::typed_memory_view(dataSize, dataPtr)));
++    }
++};
++
++EMSCRIPTEN_BINDINGS(PDF) {
++    value_object<SkPDF::DateTime>("DateTime")
++            .field("timeZoneMinutes", &SkPDF::DateTime::fTimeZoneMinutes)
++            .field("year", &SkPDF::DateTime::fYear)
++            .field("month", &SkPDF::DateTime::fMonth)
++            .field("dayOfWeek", &SkPDF::DateTime::fDayOfWeek)
++            .field("day", &SkPDF::DateTime::fDay)
++            .field("hour", &SkPDF::DateTime::fHour)
++            .field("minute", &SkPDF::DateTime::fMinute)
++            .field("second", &SkPDF::DateTime::fSecond);
++
++    value_object<SimplePDFMetadata>("PDFMetadata")
++            .field("_title", &SimplePDFMetadata::_title)
++            .field("_titleLen", &SimplePDFMetadata::_titleLen)
++            .field("_author", &SimplePDFMetadata::_author)
++            .field("_authorLen", &SimplePDFMetadata::_authorLen)
++            .field("_subject", &SimplePDFMetadata::_subject)
++            .field("_subjectLen", &SimplePDFMetadata::_subjectLen)
++            .field("_keywords", &SimplePDFMetadata::_keywords)
++            .field("_keywordsLen", &SimplePDFMetadata::_keywordsLen)
++            .field("_creator", &SimplePDFMetadata::_creator)
++            .field("_creatorLen", &SimplePDFMetadata::_creatorLen)
++            .field("creation", &SimplePDFMetadata::creation)
++            .field("modified", &SimplePDFMetadata::modified)
++            .field("rasterDPI", &SimplePDFMetadata::rasterDPI)
++            .field("encodingQuality", &SimplePDFMetadata::encodingQuality)
++            .field("compressionLevel", &SimplePDFMetadata::compressionLevel);
++
++    class_<JSPDFDocument>("PDFDocument")
++            .class_function(
++                    "_Make",
++                    optional_override(
++                            [](SimplePDFMetadata jsMetadata) -> std::unique_ptr<JSPDFDocument> {
++                                return std::unique_ptr<JSPDFDocument>(
++                                        new JSPDFDocument(jsMetadata));
++                            }),
++                    allow_raw_pointers())
++            .function("_beginPage", &JSPDFDocument::beginPage, allow_raw_pointers())
++            .function("_endPage", &JSPDFDocument::endPage)
++            .function("_close", &JSPDFDocument::close)
++            .function("_readResultData", &JSPDFDocument::readResultData)
++            .function("_abort", &JSPDFDocument::abort);
++}

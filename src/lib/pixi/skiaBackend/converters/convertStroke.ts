@@ -1,12 +1,12 @@
-import type { Paint, StrokeCap, StrokeJoin } from 'canvaskit-wasm';
+import type { Paint, StrokeCap, StrokeJoin } from '$lib/third_party/skia';
 import { LINE_CAP, LINE_JOIN, type LineStyle } from 'pixi.js';
 import { ensureSkia } from '../skia';
 import convertColor from './convertColor';
 
 export default function convertStroke(lineStyle: LineStyle): Paint {
-	const canvasKit = ensureSkia();
-	const result = new canvasKit.Paint();
-	result.setStyle(canvasKit.PaintStyle.Stroke);
+	const kit = ensureSkia();
+	const result = new kit.Paint();
+	result.setStyle(kit.PaintStyle.Stroke);
 	result.setAntiAlias(true);
 
 	result.setStrokeCap(mapPixiSkiaStrokeCap(lineStyle.cap));

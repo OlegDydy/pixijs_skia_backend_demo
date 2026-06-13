@@ -1,4 +1,4 @@
-import type { CanvasKit, Image } from 'canvaskit-wasm';
+import type { CanvasKit, Image } from '$lib/third_party/skia';
 import { ensureSkia } from '../skia';
 
 export default class ImageCache {

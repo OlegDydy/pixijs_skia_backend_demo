@@ -1,4 +1,4 @@
-import type { Canvas } from 'canvaskit-wasm';
+import type { Canvas } from '$lib/third_party/skia';
 import { GraphicsGeometry, ImageResource, type Graphics, type Sprite } from 'pixi.js';
 import ImageCache from '../components/ImageCache';
 import type { DrawData } from '../types';

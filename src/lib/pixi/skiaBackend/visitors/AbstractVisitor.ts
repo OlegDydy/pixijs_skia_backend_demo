@@ -11,11 +11,11 @@ export default abstract class AbstractVisitor {
 		}
 
 		if (node instanceof Container) {
-			if (this._visitContaner(node)) return true;
+			if (this._visitContainer(node)) return true;
 		}
 	}
 
-	protected _visitContaner(node: Container): true | void {
+	protected _visitContainer(node: Container): true | void {
 		for (const child of node.children) {
 			if (this.visit(child)) return true;
 		}

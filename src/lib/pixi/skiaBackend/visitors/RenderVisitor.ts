@@ -45,11 +45,11 @@ export default class RenderVisitor extends AbstractVisitor {
 		const { _imageCache, bicubic, canvas } = this;
 		const { resource } = node.texture.baseTexture;
 
+		const m = node.transform.worldTransform;
 		if (resource instanceof ImageResource) {
 			const img = _imageCache.get(resource.url);
 			if (!img) return;
 
-			const m = node.transform.worldTransform;
 			canvas.save();
 			// prettier-ignore
 			canvas.concat([

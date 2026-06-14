@@ -60,6 +60,7 @@ export function exampleScene() {
 
 	subContainer.position.set(75, 50);
 	subContainer.addChild(g3, g4);
+	subContainer.scale.set(0.5, 1);
 	g5.addChild(s1);
 	mainContainer.addChild(subContainer, g1, g2, g5);
 
